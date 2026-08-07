@@ -389,7 +389,7 @@
     }, { passive: true });
 
     function animCursor() {
-      rx += (mouseX - rx) * 0.28; ry += (mouseY - ry) * 0.28;
+      rx += (mouseX - rx) * 0.75; ry += (mouseY - ry) * 0.75;
       const offset = hoverState.isHovered ? 35 : 18;
       ring.style.transform = `translate3d(${rx - offset}px, ${ry - offset}px, 0)`;
       requestAnimationFrame(animCursor);

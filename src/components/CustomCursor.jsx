@@ -5,7 +5,7 @@ export default function CustomCursor() {
   const ringRef = useRef(null);
   const spotlightRef = useRef(null);
 
-  // Raw refs for 0ms latency tracking without React re-render overhead
+  // Raw refs for 0ms latency tracking
   const mousePos = useRef({ x: -100, y: -100 });
   const ringPos = useRef({ x: -100, y: -100 });
   const hoverState = useRef({ isHovered: false, text: '' });
@@ -17,7 +17,6 @@ export default function CustomCursor() {
   useEffect(() => {
     let animId;
 
-    // Passive listener: 0ms main-thread blocking
     const onMouseMove = (e) => {
       mousePos.current.x = e.clientX;
       mousePos.current.y = e.clientY;
@@ -26,7 +25,6 @@ export default function CustomCursor() {
       const nextHovered = !!target;
       const nextText = target ? (target.getAttribute('data-cursor') || '') : '';
 
-      // Only trigger React state change if hover target actually changes
       if (nextHovered !== hoverState.current.isHovered || nextText !== hoverState.current.text) {
         hoverState.current = { isHovered: nextHovered, text: nextText };
         setIsHoveredState(nextHovered);
@@ -39,7 +37,7 @@ export default function CustomCursor() {
       setRipples((prev) => [...prev.slice(-3), newRipple]);
     };
 
-    // Direct DOM Paint Loop in requestAnimationFrame (60 FPS+)
+    // Ultra-Fast Direct Paint Loop (0.75 lerp speed for maximum snappiness)
     const renderLoop = () => {
       const { x, y } = mousePos.current;
 
@@ -51,9 +49,9 @@ export default function CustomCursor() {
         spotlightRef.current.style.transform = `translate3d(${x - 150}px, ${y - 150}px, 0)`;
       }
 
-      // Outer ring: Ultra-fast responsive lerp (0.28)
-      ringPos.current.x += (x - ringPos.current.x) * 0.28;
-      ringPos.current.y += (y - ringPos.current.y) * 0.28;
+      // High-Speed Lerp (0.75 factor for instant response)
+      ringPos.current.x += (x - ringPos.current.x) * 0.75;
+      ringPos.current.y += (y - ringPos.current.y) * 0.75;
 
       if (ringRef.current) {
         const offset = hoverState.current.isHovered ? 35 : 18;
@@ -94,7 +92,7 @@ export default function CustomCursor() {
         }}
       />
 
-      {/* Outer Liquid Ring */}
+      {/* Ultra-Fast Liquid Ring */}
       <div
         ref={ringRef}
         style={{
@@ -111,7 +109,7 @@ export default function CustomCursor() {
           pointerEvents: 'none',
           zIndex: 9998,
           willChange: 'transform, width, height',
-          transition: 'width 0.18s cubic-bezier(0.16, 1, 0.3, 1), height 0.18s cubic-bezier(0.16, 1, 0.3, 1), border-radius 0.18s ease',
+          transition: 'width 0.1s cubic-bezier(0.16, 1, 0.3, 1), height 0.1s cubic-bezier(0.16, 1, 0.3, 1), border-radius 0.1s ease',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center'
@@ -165,7 +163,7 @@ export default function CustomCursor() {
             border: '2px solid #00E5FF',
             pointerEvents: 'none',
             zIndex: 9997,
-            animation: 'rippleAnim 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards'
+            animation: 'rippleAnim 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards'
           }}
         />
       ))}
