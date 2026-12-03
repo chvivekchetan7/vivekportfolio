@@ -178,7 +178,7 @@ export default function Hero() {
     };
   }, []);
 
-  const nameLetters = 'VIVEK CHETAN'.split('');
+  const nameLetters = 'CH VIVEK CHETAN'.split('');
 
   return (
     <section
@@ -249,6 +249,7 @@ export default function Hero() {
         </div>
 
         <h1
+          aria-label="CH Vivek Chetan"
           className="font-heading"
           style={{
             fontSize: 'clamp(3.5rem, 8.5vw, 7.2rem)',
@@ -288,7 +289,7 @@ export default function Hero() {
             letterSpacing: '-0.5px'
           }}
         >
-          Building Premium Digital Experiences.
+          Co-Founder and Software Developer at Codistack
         </p>
 
         <div

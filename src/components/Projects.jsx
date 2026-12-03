@@ -1,10 +1,24 @@
 import React, { useState } from 'react';
-import { ExternalLink, Sparkles, X, Maximize2, Layers, Cpu, Globe, GraduationCap } from 'lucide-react';
+import { ExternalLink, Sparkles, X, Maximize2, Layers, Cpu, Globe, GraduationCap, Store } from 'lucide-react';
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
 
   const projectsData = [
+    {
+      id: 5,
+      title: 'BILLINGHACKS Business OS',
+      subtitle: 'A product of Codistack',
+      url: 'https://billinghacks.codistack.com/product/',
+      linkLabel: 'Visit BILLINGHACKS',
+      category: 'Retail Software',
+      icon: Store,
+      color: '#60A5FA',
+      description: 'I developed BILLINGHACKS Business OS at Codistack to help Indian retailers manage point-of-sale billing, GST invoices, and inventory in one place.',
+      tech: ['Point of Sale', 'GST Invoicing', 'Inventory Management'],
+      stats: { Product: 'Codistack', Role: 'Software Developer' },
+      previewBg: 'linear-gradient(135deg, #0B253E, #173C68, #050505)'
+    },
     {
       id: 1,
       title: 'Vivek Web Studio',
@@ -112,7 +126,7 @@ export default function Projects() {
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
           gap: '36px',
           maxWidth: '1300px',
           margin: '0 auto'
@@ -331,7 +345,7 @@ export default function Projects() {
                     fontSize: '0.85rem'
                   }}
                 >
-                  <span>Live Demo</span>
+                  <span>{project.linkLabel ?? 'Live Demo'}</span>
                   <ExternalLink size={14} />
                 </a>
               </div>
@@ -469,7 +483,7 @@ export default function Projects() {
                 className="btn-primary"
                 style={{ padding: '12px 28px' }}
               >
-                <span>Launch Live Application</span>
+                <span>{selectedProject.linkLabel ?? 'Launch Live Application'}</span>
                 <ExternalLink size={16} />
               </a>
             </div>
