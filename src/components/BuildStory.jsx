@@ -1,9 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Braces, Database, Layers3, Monitor, Smartphone } from 'lucide-react';
+import { Database, Layers3, Monitor, Server, Smartphone } from 'lucide-react';
+import DisciplineArtwork from './DisciplineArtwork';
 
 const disciplines = [
   {
     title: 'Website design',
+    kind: 'website',
     description: 'I design portfolio sites, landing pages and storefronts around what visitors need to find or do. I work through the page hierarchy, typography and mobile layout before adding motion to transitions and interactions.',
     details: ['Page structure and responsive layouts', 'Visual design and reusable components', 'Scroll animation and interactive 3D'],
     icon: Monitor,
@@ -11,6 +13,7 @@ const disciplines = [
   },
   {
     title: 'Web and app development',
+    kind: 'app',
     description: 'I build web apps that take people from an input to a result, whether they’re looking up a product, submitting a form or working through a list of calls. I design for loading, empty and error states as part of the workflow.',
     details: ['React interfaces and forms', 'Dashboards and workflow navigation', 'Mobile-friendly web applications'],
     icon: Smartphone,
@@ -18,6 +21,7 @@ const disciplines = [
   },
   {
     title: 'Data and integrations',
+    kind: 'data',
     description: 'I connect interfaces to the systems that make them useful. In BILLINGHACKS Business OS, that means bringing billing, inventory and staff access into one workflow, with clear rules for who can access each record.',
     details: ['Supabase and PostgreSQL', 'Authentication and permissions', 'External APIs and payment integrations'],
     icon: Database,
@@ -25,6 +29,7 @@ const disciplines = [
   },
   {
     title: 'Interactive experiences',
+    kind: 'motion',
     description: 'I use depth, lighting and movement to guide attention through a page. I care about how the experience works on a smaller screen and with reduced motion enabled, where the content still needs to stand on its own.',
     details: ['Three.js and WebGL lighting', 'CSS perspective and scroll reveals', 'Keyboard and reduced-motion support'],
     icon: Layers3,
@@ -46,7 +51,7 @@ export default function BuildStory() {
     return () => observer.disconnect();
   }, []);
 
-  const { title, icon: CurrentIcon, accent } = disciplines[current];
+  const { title, kind, accent } = disciplines[current];
 
   return (
     <section className="section shell" id="services" aria-labelledby="build-title">
@@ -59,17 +64,13 @@ export default function BuildStory() {
       <div className="build-layout">
         <div className="build-stage" style={{ '--stage-color': accent }} aria-hidden="true">
           <div className="build-stage__grid" />
-          <div className="build-stage__halo" />
-          <div className="build-stage__object" key={title}>
-            <span className="build-stage__plate build-stage__plate--back" />
-            <span className="build-stage__plate build-stage__plate--middle" />
-            <span className="build-stage__plate build-stage__plate--front"><CurrentIcon size={64} strokeWidth={1.25} /></span>
-          </div>
+          <DisciplineArtwork kind={kind} key={kind} />
           <p className="build-stage__caption">{title}</p>
         </div>
         <div className="build-steps" ref={steps}>
-          {disciplines.map(({ title: name, description, details, icon: Icon, accent: color }, index) => (
+          {disciplines.map(({ title: name, kind: art, description, details, icon: Icon, accent: color }, index) => (
             <article className="panel build-card" key={name} data-step={index} data-reveal style={{ '--stage-color': color }}>
+              <div className="build-card__art"><DisciplineArtwork kind={art} /></div>
               <Icon size={27} aria-hidden="true" />
               <h3>{name}</h3>
               <p>{description}</p>
@@ -86,7 +87,7 @@ const skillGroups = [
   { icon: Monitor, name: 'Design & frontend', description: 'Responsive websites, reusable UI components, dashboards and checkout flows.', tools: ['React', 'Vite', 'JavaScript', 'HTML', 'CSS'] },
   { icon: Layers3, name: '3D & motion', description: 'Interactive scenes, lighting and scroll-driven layouts that keep the text readable.', tools: ['Three.js', 'WebGL', 'CSS 3D'] },
   { icon: Database, name: 'Backend & data', description: 'User accounts, role permissions and data storage for business workflows.', tools: ['Supabase', 'PostgreSQL', 'REST APIs'] },
-  { icon: Braces, name: 'Hosting & deployment', description: 'Publishing and maintaining websites and web apps on the platforms I use for my projects.', tools: ['Cloudflare Workers', 'Cloudflare Pages', 'Vercel', 'Git'] },
+  { icon: Server, name: 'Hosting & deployment', description: 'Publishing and maintaining websites and web apps on the platforms I use for my projects.', tools: ['Cloudflare Workers', 'Cloudflare Pages', 'Vercel', 'Git'] },
 ];
 
 export function Skills() {
@@ -98,13 +99,19 @@ export function Skills() {
           <p className="section-intro">The technologies I use across design, development and deployment.</p>
         </div>
       </div>
-      <div className="skills-grid">
+      <div className="panel skills-list">
         {skillGroups.map(({ icon: Icon, name, description, tools }) => (
-          <article className="panel skill-card" key={name} data-reveal>
-            <Icon size={26} aria-hidden="true" />
-            <h3>{name}</h3>
-            <p>{description}</p>
-            <ul className="tags" aria-label="Technologies">{tools.map((tool) => <li key={tool}>{tool}</li>)}</ul>
+          <article className="skill-row" key={name} data-reveal>
+            <div className="skill-row__header">
+              <span className="skill-row__icon"><Icon size={22} strokeWidth={1.6} aria-hidden="true" /></span>
+              <div>
+                <h3>{name}</h3>
+                <p>{description}</p>
+              </div>
+            </div>
+            <ul className="skill-row__tools" aria-label={`${name} technologies`}>
+              {tools.map((tool) => <li key={tool}>{tool}</li>)}
+            </ul>
           </article>
         ))}
       </div>
