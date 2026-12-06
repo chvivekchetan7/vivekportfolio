@@ -46,7 +46,9 @@ export default function HeroScene() {
       key.position.set(-3, 5, 4);
       const rim = new THREE.DirectionalLight(0x6286ff, 4.7);
       rim.position.set(3, -0.8, -2);
-      scene.add(key, rim);
+      const fill = new THREE.PointLight(0x896dff, 19, 9, 2);
+      fill.position.set(0, -2, 3);
+      scene.add(key, rim, fill);
 
       const pointer = { x: 0, y: 0 };
       let frame = 0;
@@ -68,6 +70,8 @@ export default function HeroScene() {
         angle += delta * 0.24;
         knot.rotation.y = angle + pointer.x * 0.24;
         knot.rotation.x += (0.33 + pointer.y * 0.26 - knot.rotation.x) * 0.04;
+        fill.position.x = Math.cos(angle) * 2.4;
+        key.position.x = -3 + pointer.x * 3;
         render();
         frame = requestAnimationFrame(animate);
       };
