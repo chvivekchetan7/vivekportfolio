@@ -15,11 +15,8 @@ const disciplines = [
   {
     title: 'Web and app development',
     kind: 'app',
-    examples: [
-      { name: 'BILLINGHACKS', href: 'https://billinghacks.codistack.com/product/' },
-      { name: 'Open Business OS', href: 'https://billinghacks.codistack.com/' },
-    ],
-    description: 'I build web apps that take people from an input to a result, whether they’re looking up a product, submitting a form or working through a list of calls. The BILLINGHACKS preview pairs its public website with the sample checkout published on the product page.',
+    examples: [{ name: 'Vivek Pro Learning Hub', href: 'https://vivek-pro-learning-hub-0zra.arcada.app/' }],
+    description: 'I build web apps around what people need to do on the site. Vivek Pro Learning Hub is an example of presenting learning paths and resources in a layout that works on desktop and mobile.',
     details: ['React interfaces and forms', 'Dashboards and workflow navigation', 'Mobile-friendly web applications'],
     icon: Smartphone,
     accent: '#91e5ec',
@@ -27,7 +24,7 @@ const disciplines = [
   {
     title: 'Data and integrations',
     kind: 'data',
-    description: 'I connect interfaces to the systems that make them useful. In BILLINGHACKS Business OS, that means bringing billing, inventory and staff access into one workflow, with clear rules for who can access each record.',
+    description: 'I build the systems behind the interface, including sign-in, permissions and the data the app needs to save. I map who can read or change each record and how the app communicates with other services.',
     details: ['Supabase and PostgreSQL', 'Authentication and permissions', 'External APIs and payment integrations'],
     icon: Database,
     accent: '#b6a8ff',
@@ -39,7 +36,7 @@ const disciplines = [
       { name: 'Portfolio projects', href: '#projects' },
       { name: 'Vivek Web Studio', href: 'https://vivek-web-studio.ai.studio/' },
     ],
-    description: 'I use depth, lighting and movement to guide attention through a page. I care about how the experience works on a smaller screen and with reduced motion enabled, where the content still needs to stand on its own.',
+    description: 'I use depth, lighting and movement to guide attention through a page. These previews show two examples from my work: a responsive website and the project cards on this portfolio. The content stays accessible on smaller screens and with reduced motion enabled.',
     details: ['Three.js and WebGL lighting', 'CSS perspective and scroll reveals', 'Keyboard and reduced-motion support'],
     icon: Layers3,
     accent: '#a8d2ff',

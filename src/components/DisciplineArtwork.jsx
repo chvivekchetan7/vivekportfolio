@@ -2,7 +2,7 @@ import React from 'react';
 import { Database, LockKeyhole, MonitorSmartphone } from 'lucide-react';
 
 function ProjectScreen({ image }) {
-  return <img className="build-screen" src={`/portfolio/${image}.webp`} alt="" loading="lazy" decoding="async" />;
+  return <img className="build-screen" src={`/portfolio/${image}.webp`} alt="" />;
 }
 
 function WebsiteDesign() {
@@ -21,16 +21,16 @@ function WebsiteDesign() {
 function AppInterface() {
   return (
     <div className="build-model build-model--app">
-      <div className="model-editor"><ProjectScreen image="billing-product" /></div>
-      <div className="model-handset"><ProjectScreen image="billing-mobile" /></div>
+      <div className="model-editor"><ProjectScreen image="learning-desktop" /></div>
+      <div className="model-handset"><ProjectScreen image="learning-mobile" /></div>
     </div>
   );
 }
 
 const dataLayers = [
-  { label: 'Retail workflows', detail: 'BILLINGHACKS', Icon: MonitorSmartphone },
+  { label: 'Web interface', detail: 'Forms · dashboards', Icon: MonitorSmartphone },
   { label: 'Access and integrations', detail: 'Authentication · APIs', Icon: LockKeyhole },
-  { label: 'Business records', detail: 'Supabase · PostgreSQL', Icon: Database },
+  { label: 'Application data', detail: 'Supabase · PostgreSQL', Icon: Database },
 ];
 
 function DataSystem() {
@@ -52,9 +52,9 @@ function DataSystem() {
 function MotionLayers() {
   return (
     <div className="build-model build-model--motion">
-      {['billing-product', 'vivek-studio-desktop', 'portfolio-work'].map((image, index) => (
-        <div className="model-frame" key={image} style={{ '--frame': index }}><ProjectScreen image={image} /></div>
-      ))}
+      <div className="model-frame model-frame--behind"><ProjectScreen image="vivek-studio-desktop" /></div>
+      <div className="model-frame model-frame--front"><ProjectScreen image="portfolio-work" /></div>
+      <div className="model-path"><span /><span /><span /></div>
     </div>
   );
 }

@@ -206,6 +206,7 @@ export default function App() {
             <p>I’m CH Vivek Chetan, a website designer and app developer. I like working on both sides of a project: how the interface feels and how the application handles the work behind it.</p>
             <p>My projects range from learning websites and storefronts to billing and calling systems. Working across those projects has taught me to start with the main task, then design the pages, data and interactions around it.</p>
             <p className="family-note">My parents are Chittymalli Sridhar and Chittymalli Shylaja.</p>
+            <a className="text-link" href="/about">Read my full bio <ArrowUpRight size={15} aria-hidden="true" /></a>
           </div>
           <div className="about__purpose panel" data-reveal>
             <Layers3 size={28} aria-hidden="true" />

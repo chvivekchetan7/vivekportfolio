@@ -269,7 +269,7 @@ p { line-height: 1.65; }
   background: #111a35;
 }
 
-.scene-phone .scene-screen { border-radius: 12% / 6%; }
+.scene-phone .scene-screen { border-radius: 12% / 6%; object-fit: contain; background: #f8faff; }
 
 .hero-scene__label {
   position: absolute;
@@ -651,6 +651,7 @@ main { position: relative; isolation: isolate; }
 .project-card--featured .project-visual img { width: clamp(105px, 14vw, 190px); }
 
 .about__profile p:not(.eyebrow), .about__purpose p:not(.eyebrow) { margin-top: 14px; }
+.about__profile .text-link { margin-top: 13px; }
 .about__profile .family-note { padding-top: 15px; border-top: 1px solid var(--line); }
 
 .build-layout {
@@ -720,39 +721,36 @@ main { position: relative; isolation: isolate; }
   width: 100%;
   height: 100%;
   border-radius: inherit;
-  object-fit: cover;
-  object-position: top left;
-  background: #e6efff;
+  object-fit: contain;
+  object-position: center;
+  background: #101d35;
 }
 
-.model-window {
-  inset: 9% 8% 9% 0;
+.model-window, .model-editor {
+  top: 12%;
+  left: 0;
+  width: 88%;
+  aspect-ratio: 760 / 489;
   padding: 1.1%;
-  border-radius: 12px;
+  border-radius: 11px;
 }
 
 .model-design-mobile, .model-handset {
+  top: 5%;
   right: 1%;
-  bottom: 0;
-  width: 28%;
-  height: 86%;
+  width: 27%;
+  aspect-ratio: 1 / 2;
   padding: 1.3%;
   border-radius: 11% / 6%;
-  transform: translateZ(42px) rotateY(13deg) rotateZ(7deg);
+  transform: translateZ(30px) rotateY(11deg) rotateZ(6deg);
   animation: handset-lift 2.8s .3s both;
 }
 
-.model-editor {
-  inset: 12% 12% 11% 0;
-  padding: 1.1%;
-  border-radius: 12px;
-}
-
-.model-handset { width: 30%; height: 91%; }
+.model-design-mobile .build-screen, .model-handset .build-screen { background: #f7faff; }
 
 @keyframes handset-lift {
-  from { opacity: .35; transform: translate3d(25px, 19px, 8px) rotateY(24deg) rotateZ(13deg); }
-  48% { opacity: 1; transform: translate3d(0, -7px, 55px) rotateY(6deg) rotateZ(5deg); }
+  from { opacity: .35; transform: translate3d(15px, 15px, 8px) rotateY(20deg) rotateZ(9deg); }
+  48% { opacity: 1; transform: translate3d(0, -7px, 36px) rotateY(6deg) rotateZ(5deg); }
   to { opacity: 1; }
 }
 
@@ -829,23 +827,57 @@ main { position: relative; isolation: isolate; }
 .model-signal i:nth-child(3) { animation-delay: .85s; }
 @keyframes signal-connect { to { opacity: .27; box-shadow: 0 0 2px #b5a3ff; } }
 
-.build-model--motion { transform: rotateX(14deg) rotateY(-20deg) rotateZ(-8deg); }
+.build-model--motion { transform: rotateX(10deg) rotateY(-16deg) rotateZ(-6deg); }
 
 .model-frame {
-  width: 73%;
-  height: 64%;
-  top: 4%;
-  left: 2%;
+  width: 78%;
+  aspect-ratio: 760 / 505;
   border-radius: 9px;
   padding: 1%;
-  transform: translate3d(calc(var(--frame) * 13%), calc(var(--frame) * 25%), calc(var(--frame) * 24px));
-  animation: frame-separate 3s calc(.35s + var(--frame) * .16s) both;
+}
+
+.model-frame--behind {
+  top: 3%;
+  left: 1%;
+  transform: translateZ(-15px) rotateZ(-7deg);
+}
+
+.model-frame--front {
+  top: 27%;
+  left: 23%;
+  transform: translateZ(31px) rotateZ(4deg);
+  animation: frame-separate 2.2s .4s both;
 }
 
 @keyframes frame-separate {
-  from { opacity: .35; transform: translateZ(calc(var(--frame) * 5px)); }
-  54% { opacity: 1; transform: translate3d(calc(var(--frame) * 14%), calc(var(--frame) * 26%), calc(var(--frame) * 31px)); }
+  from { opacity: .2; transform: translate3d(-23px, -22px, -7px) rotateZ(-7deg); }
+  55% { opacity: 1; transform: translate3d(4px, 6px, 36px) rotateZ(5deg); }
   to { opacity: 1; }
+}
+
+.model-path {
+  position: absolute;
+  width: 56%;
+  height: 26%;
+  left: 9%;
+  bottom: 2%;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  border: solid #8db7ff65;
+  border-width: 0 0 1px 1px;
+  border-bottom-left-radius: 12px;
+  transform: translateZ(-21px);
+}
+
+.model-path span {
+  display: block;
+  width: 5px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  margin-bottom: -3px;
+  background: #a7c7ff;
+  box-shadow: 0 0 9px #77a9ff;
 }
 
 .build-card__art { display: none; }
@@ -945,7 +977,11 @@ main { position: relative; isolation: isolate; }
     margin-bottom: 17px;
     background: radial-gradient(ellipse, #2d4c79, transparent 70%);
   }
-  .build-card__art .discipline-art { width: min(91%, 265px); }
+  .build-card__art .discipline-art { width: min(100%, 330px); }
+  .build-card__art .build-model { width: 100%; }
+  .build-card__art .model-window, .build-card__art .model-editor { width: 76%; }
+  .build-card__art .model-design-mobile, .build-card__art .model-handset { right: 2%; width: 27%; }
+  .build-card__art .model-frame { width: 74%; }
   .model-rack__unit { gap: 4%; }
   .build-card.will-reveal:not(.is-visible) .build-model,
   .build-card.will-reveal:not(.is-visible) .build-model * { animation-play-state: paused; }
