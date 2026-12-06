@@ -79,8 +79,12 @@ export default function About() {
             letterSpacing: '-1px'
           }}
         >
-          Interactive Career Timeline
+          About CH Vivek Chetan
         </h2>
+        <p style={{ maxWidth: '640px', margin: '18px auto 0', color: '#C0C0C0', lineHeight: 1.6 }}>
+          I’m a co-founder of Codistack and the developer of BILLINGHACKS Business OS. My parents are{' '}
+          <strong>Chittymalli Sridhar</strong> and <strong>Chittymalli Shylaja</strong>.
+        </p>
       </div>
 
       {/* Timeline Grid Container */}
