@@ -3,6 +3,8 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Boxes, Cpu, GraduationCap, Instagr
 import HeroScene from './components/HeroScene';
 import BuildStory, { Skills } from './components/BuildStory';
 
+const studioUrl = 'https://vivek-web-studio.ai.studio';
+
 const projects = [
   {
     name: 'BILLINGHACKS Business OS',
@@ -50,6 +52,8 @@ const projects = [
     category: 'Website design',
     description: 'A portfolio-style web studio concept that explores visual identity, immersive layouts and interactive motion.',
     features: ['Responsive design', '3D web design'],
+    href: studioUrl,
+    action: 'Visit Web Studio',
     icon: Monitor,
   },
   {
@@ -120,11 +124,9 @@ function ProjectCard({ project, featured }) {
         <ul className="tags" aria-label="Project capabilities">
           {project.features.map((feature) => <li key={feature}>{feature}</li>)}
         </ul>
-        {project.href ? (
-          <a className="text-link" href={project.href}>
-            {project.action} <ArrowUpRight size={17} aria-hidden="true" />
-          </a>
-        ) : <p className="project-status">Public demo unavailable</p>}
+        <a className="text-link" href={project.href}>
+          {project.action} <ArrowUpRight size={17} aria-hidden="true" />
+        </a>
       </div>
     </article>
   );
@@ -182,7 +184,7 @@ export default function App() {
               <a className="button button--secondary" href="#contact">Get in touch <ArrowUpRight size={17} aria-hidden="true" /></a>
             </div>
           </div>
-          <HeroScene />
+          <HeroScene href={studioUrl} />
         </section>
 
         <section className="work section shell" id="projects" aria-labelledby="work-title">
