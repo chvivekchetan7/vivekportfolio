@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Database, Layers3, Monitor, Server, Smartphone } from 'lucide-react';
+import { ArrowUpRight, Database, Layers3, Monitor, Server, Smartphone } from 'lucide-react';
 import DisciplineArtwork from './DisciplineArtwork';
 
 const disciplines = [
   {
     title: 'Website design',
     kind: 'website',
+    examples: [{ name: 'Vivek Web Studio', href: 'https://vivek-web-studio.ai.studio/' }],
     description: 'I design portfolio sites, landing pages and storefronts around what visitors need to find or do. I work through the page hierarchy, typography and mobile layout before adding motion to transitions and interactions.',
     details: ['Page structure and responsive layouts', 'Visual design and reusable components', 'Scroll animation and interactive 3D'],
     icon: Monitor,
@@ -14,7 +15,11 @@ const disciplines = [
   {
     title: 'Web and app development',
     kind: 'app',
-    description: 'I build web apps that take people from an input to a result, whether they’re looking up a product, submitting a form or working through a list of calls. I design for loading, empty and error states as part of the workflow.',
+    examples: [
+      { name: 'BILLINGHACKS', href: 'https://billinghacks.codistack.com/product/' },
+      { name: 'Open Business OS', href: 'https://billinghacks.codistack.com/' },
+    ],
+    description: 'I build web apps that take people from an input to a result, whether they’re looking up a product, submitting a form or working through a list of calls. The BILLINGHACKS preview pairs its public website with the sample checkout published on the product page.',
     details: ['React interfaces and forms', 'Dashboards and workflow navigation', 'Mobile-friendly web applications'],
     icon: Smartphone,
     accent: '#91e5ec',
@@ -30,6 +35,10 @@ const disciplines = [
   {
     title: 'Interactive experiences',
     kind: 'motion',
+    examples: [
+      { name: 'Portfolio projects', href: '#projects' },
+      { name: 'Vivek Web Studio', href: 'https://vivek-web-studio.ai.studio/' },
+    ],
     description: 'I use depth, lighting and movement to guide attention through a page. I care about how the experience works on a smaller screen and with reduced motion enabled, where the content still needs to stand on its own.',
     details: ['Three.js and WebGL lighting', 'CSS perspective and scroll reveals', 'Keyboard and reduced-motion support'],
     icon: Layers3,
@@ -68,13 +77,18 @@ export default function BuildStory() {
           <p className="build-stage__caption">{title}</p>
         </div>
         <div className="build-steps" ref={steps}>
-          {disciplines.map(({ title: name, kind: art, description, details, icon: Icon, accent: color }, index) => (
+          {disciplines.map(({ title: name, kind: art, description, details, examples, icon: Icon, accent: color }, index) => (
             <article className="panel build-card" key={name} data-step={index} data-reveal style={{ '--stage-color': color }}>
               <div className="build-card__art"><DisciplineArtwork kind={art} /></div>
               <Icon size={27} aria-hidden="true" />
               <h3>{name}</h3>
               <p>{description}</p>
               <ul>{details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
+              {examples && <div className="build-card__examples">
+                {examples.map(({ name, href }) => (
+                  <a className="text-link" key={href} href={href}>{name} <ArrowUpRight size={15} aria-hidden="true" /></a>
+                ))}
+              </div>}
             </article>
           ))}
         </div>

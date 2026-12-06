@@ -1,18 +1,19 @@
 import React from 'react';
-import { Braces, MousePointer2 } from 'lucide-react';
+import { Database, LockKeyhole, MonitorSmartphone } from 'lucide-react';
 
-function BrowserWindow() {
+function ProjectScreen({ image }) {
+  return <img className="build-screen" src={`/portfolio/${image}.webp`} alt="" loading="lazy" decoding="async" />;
+}
+
+function WebsiteDesign() {
   return (
     <div className="build-model build-model--website">
       <div className="model-window">
-        <div className="model-window__bar"><i /><i /><i /></div>
-        <div className="model-window__layout">
-          <div className="model-window__intro"><i /><i /><i /></div>
-          <div className="model-window__preview"><i /><i /></div>
-          <div className="model-window__modules"><i /><i /><i /></div>
-        </div>
+        <ProjectScreen image="vivek-studio-desktop" />
       </div>
-      <MousePointer2 className="model-pointer" size={31} strokeWidth={1.65} fill="currentColor" />
+      <div className="model-design-mobile">
+        <ProjectScreen image="vivek-studio-mobile" />
+      </div>
     </div>
   );
 }
@@ -20,23 +21,26 @@ function BrowserWindow() {
 function AppInterface() {
   return (
     <div className="build-model build-model--app">
-      <div className="model-editor"><Braces size={46} strokeWidth={1.45} /><i /><i /><i /></div>
-      <div className="model-handset">
-        <i className="model-handset__camera" />
-        <div className="model-handset__screen"><i /><i /><i /><i /></div>
-        <i className="model-handset__home" />
-      </div>
+      <div className="model-editor"><ProjectScreen image="billing-product" /></div>
+      <div className="model-handset"><ProjectScreen image="billing-mobile" /></div>
     </div>
   );
 }
+
+const dataLayers = [
+  { label: 'Retail workflows', detail: 'BILLINGHACKS', Icon: MonitorSmartphone },
+  { label: 'Access and integrations', detail: 'Authentication · APIs', Icon: LockKeyhole },
+  { label: 'Business records', detail: 'Supabase · PostgreSQL', Icon: Database },
+];
 
 function DataSystem() {
   return (
     <div className="build-model build-model--data">
       <div className="model-rack">
-        {[0, 1, 2].map((index) => (
-          <div className="model-rack__unit" key={index} style={{ '--unit': index }}>
-            <span className="model-rack__slot" /><i /><i /><i />
+        {dataLayers.map(({ label, detail, Icon }, index) => (
+          <div className="model-rack__unit" key={label} style={{ '--unit': index }}>
+            <span className="model-rack__icon"><Icon size={20} strokeWidth={1.6} /></span>
+            <div><strong>{label}</strong><small>{detail}</small></div>
           </div>
         ))}
       </div>
@@ -48,15 +52,14 @@ function DataSystem() {
 function MotionLayers() {
   return (
     <div className="build-model build-model--motion">
-      {[0, 1, 2].map((index) => (
-        <div className="model-frame" key={index} style={{ '--frame': index }}><i /><i /><i /></div>
+      {['billing-product', 'vivek-studio-desktop', 'portfolio-work'].map((image, index) => (
+        <div className="model-frame" key={image} style={{ '--frame': index }}><ProjectScreen image={image} /></div>
       ))}
-      <span className="model-light" />
     </div>
   );
 }
 
-const artwork = { website: BrowserWindow, app: AppInterface, data: DataSystem, motion: MotionLayers };
+const artwork = { website: WebsiteDesign, app: AppInterface, data: DataSystem, motion: MotionLayers };
 
 export default function DisciplineArtwork({ kind }) {
   const Model = artwork[kind];
