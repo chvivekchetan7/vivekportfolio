@@ -3,6 +3,10 @@ const HEIGHT = 720;
 const CODE_SCALE = 3;
 const GAME_SCALE = 1.6;
 const LINE_HEIGHT = 42;
+const CHARS_PER_SECOND = 22;
+const FULL_CODE_HOLD = 5;
+const MOBILE_FRAME_RATE = 12;
+const START_DELAY = 0.35;
 const FIRST_BASELINE = 108;
 const CODE_LEFT = 90;
 const MONOSPACE = "ui-monospace, 'SFMono-Regular', Consolas, monospace";
@@ -126,6 +130,9 @@ export function createMonitorDisplay({ code, totalChars, location, compact, crea
     ? editorCode.reduce((total, line) => total + line.reduce((length, part) => length + part.t.length, 1), 0)
     : totalChars;
   const editor = createSurface(CODE_SCALE, createTexture);
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const cycle = editorChars / CHARS_PER_SECOND + FULL_CODE_HOLD;
+  let typingStart;
   let gameSurface;
   let lastEditorFrame;
   const monitor = {
@@ -143,9 +150,17 @@ export function createMonitorDisplay({ code, totalChars, location, compact, crea
       }
 
       if (monitor.material) monitor.material.map = editor.texture;
-      const cycle = totalChars / 22 + 5;
-      const typed = compact ? editorChars : Math.min(totalChars, Math.floor((elapsed % cycle) * 22));
-      const cursor = power > 0.03 && typed < totalChars && Math.floor(elapsed * 2) % 2 === 0;
+      if (typingStart === undefined && !document.querySelector('.veil[aria-hidden="false"]')) {
+        typingStart = elapsed + START_DELAY;
+      }
+      const typingTime = Math.max(0, elapsed - (typingStart ?? elapsed));
+      // Limit 4K texture uploads on phones while the text is being typed.
+      const phase = typingTime % cycle;
+      const codeTime = compact ? Math.floor(phase * MOBILE_FRAME_RATE) / MOBILE_FRAME_RATE : phase;
+      const typed = reducedMotion.matches
+        ? editorChars
+        : Math.min(editorChars, Math.floor(codeTime * CHARS_PER_SECOND));
+      const cursor = power > 0.03 && typed < editorChars && Math.floor(typingTime * 2) % 2 === 0;
       const powerStep = power >= 0.995 ? 1 : power <= 0.03 ? 0 : power;
       const frame = powerStep === 0 ? 'standby' : `${typed}:${cursor}:${powerStep}`;
       if (frame === lastEditorFrame) return;
